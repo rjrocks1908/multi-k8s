@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  # used as host name for other services
+  # Like http://redis-cluster-ip-service
+  name: redis-cluster-ip-service
+spec:
+  type: ClusterIP
+  selector:
+    component: redis
+  ports:
+    - port: 6379
+      targetPort: 6379
